@@ -1,0 +1,29 @@
+BARTENDER'S LAB — V4 COMPLETE
+Craft · Calculate · Create
+
+CONTEÚDO
+- index.html: aplicação completa e respetivos módulos.
+- manifest.webmanifest: identificação e configuração de instalação PWA.
+- sw.js: cache da aplicação para utilização offline após a primeira abertura.
+- icons/: ícones da aplicação.
+
+INSTALAÇÃO NO GITHUB PAGES
+1. Extrai o ZIP.
+2. No repositório GitHub Pages, coloca o conteúdo desta pasta na raiz (substitui o index.html antigo e adiciona os restantes ficheiros).
+3. Mantém a estrutura: index.html, manifest.webmanifest, sw.js e pasta icons.
+4. Faz Commit/Push e aguarda a publicação do GitHub Pages.
+5. Abre o endereço HTTPS da aplicação no Chrome/Edge.
+6. Escolhe “Instalar aplicação” ou “Adicionar ao ecrã principal”.
+
+INSTALAÇÃO LOCAL
+O HTML pode ser aberto diretamente, mas a instalação PWA e o cache offline completo exigem HTTPS
+(GitHub Pages serve HTTPS) ou localhost.
+
+DADOS
+A aplicação guarda os dados localmente no navegador (IndexedDB/localStorage) e inclui Backup Center
+para exportar/importar ficheiros JSON. A sincronização cloud automática não está ativa nesta versão.
+Faz backups regulares; não limpes os dados do navegador antes de exportar.
+
+NOTA
+A primeira abertura online é necessária para instalar e guardar os recursos no cache. Depois disso,
+a aplicação pode abrir offline no mesmo navegador/dispositivo.
