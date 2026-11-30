@@ -1,4 +1,4 @@
-BARTENDER'S LAB — V4 COMPLETE
+BARTENDER'S LAB — V4 CONSOLIDADA
 Craft · Calculate · Create
 
 CONTEÚDO
@@ -6,24 +6,24 @@ CONTEÚDO
 - manifest.webmanifest: identificação e configuração de instalação PWA.
 - sw.js: cache da aplicação para utilização offline após a primeira abertura.
 - icons/: ícones da aplicação.
+- logo-bartenders-lab.png: logótipo selecionado.
+- ATUALIZACAO_V4_CONSOLIDADA.txt: resumo das alterações desta edição.
 
 INSTALAÇÃO NO GITHUB PAGES
-1. Extrai o ZIP.
-2. No repositório GitHub Pages, coloca o conteúdo desta pasta na raiz (substitui o index.html antigo e adiciona os restantes ficheiros).
-3. Mantém a estrutura: index.html, manifest.webmanifest, sw.js e pasta icons.
-4. Faz Commit/Push e aguarda a publicação do GitHub Pages.
-5. Abre o endereço HTTPS da aplicação no Chrome/Edge.
-6. Escolhe “Instalar aplicação” ou “Adicionar ao ecrã principal”.
+1. Antes de substituir ficheiros, exporta um backup JSON no Backup Center da versão atualmente instalada.
+2. Extrai o ZIP.
+3. Abre a pasta Bartenders_Lab_V4_Complete.
+4. Coloca o conteúdo dessa pasta na raiz do repositório GitHub Pages (substitui o index.html e atualiza os restantes ficheiros).
+5. Mantém a estrutura: index.html, manifest.webmanifest, sw.js, logo-bartenders-lab.png e pasta icons.
+6. Faz Commit/Push e aguarda a publicação do GitHub Pages.
+7. Abre o endereço HTTPS da aplicação no Chrome/Edge. Atualiza a página uma vez com ligação à internet para descarregar o novo cache.
+8. Se a PWA continuar a mostrar a versão antiga, fecha a aplicação instalada, abre o endereço no navegador e atualiza; só depois volta a abrir a aplicação instalada.
 
 INSTALAÇÃO LOCAL
-O HTML pode ser aberto diretamente, mas a instalação PWA e o cache offline completo exigem HTTPS
-(GitHub Pages serve HTTPS) ou localhost.
+O HTML pode ser aberto diretamente, mas a instalação PWA e o cache offline completo exigem HTTPS (GitHub Pages serve HTTPS) ou localhost.
 
-DADOS
-A aplicação guarda os dados localmente no navegador (IndexedDB/localStorage) e inclui Backup Center
-para exportar/importar ficheiros JSON. A sincronização cloud automática não está ativa nesta versão.
-Faz backups regulares; não limpes os dados do navegador antes de exportar.
+DADOS E MIGRAÇÃO
+A aplicação guarda os dados localmente no navegador (IndexedDB/localStorage) e inclui Backup Center para exportar/importar ficheiros JSON. A sincronização cloud automática não está ativa nesta versão. Faz backup antes de substituir a instalação e importa-o se mudares de navegador/dispositivo.
 
-NOTA
-A primeira abertura online é necessária para instalar e guardar os recursos no cache. Depois disso,
-a aplicação pode abrir offline no mesmo navegador/dispositivo.
+OFFLINE
+A primeira abertura online é necessária para instalar e guardar os recursos no cache. Depois disso, a aplicação pode abrir offline no mesmo navegador/dispositivo.

@@ -1,0 +1,18 @@
+BARTENDER'S LAB — V4 CONSOLIDADA
+Data: 30-11-2026
+
+Esta edição parte do pacote completo de 29-11-2026 e mantém a estrutura PWA, os ícones, o logótipo, o manifesto, o service worker e os módulos anteriores.
+
+Atualizações incluídas nesta consolidação:
+- Botanical Lab: várias linhas de botânicos/especiarias na mesma preparação; cada linha guarda tipo, ingrediente, variedade/corte e peso; total ponderal e histórico.
+- Gestão de adoçantes nos módulos com açúcar calculado: Shrub Lab, Cordial Lab, Syrup Lab e Fruit Juice / Juice Blend Lab.
+- Tipos disponíveis: açúcar branco, amarelo, mascavado claro, mascavado escuro, demerara, coco, mel, agave e opção personalizada.
+- É possível combinar vários tipos. As percentagens introduzidas são normalizadas automaticamente e cada quantidade é calculada sobre o total de adoçante determinado pela fórmula. O peso total combinado permanece igual ao total calculado.
+- As escolhas de adoçantes ficam guardadas nas definições locais e a composição usada fica registada no snapshot da receita.
+- A estimativa de custos considera os adoçantes individuais, se tiverem preço na Ingredient Library.
+- Cache do service worker renovada para forçar atualização dos recursos desta versão.
+
+Notas:
+- A seleção de adoçantes é apresentada nos Labs em que a fórmula calcula açúcar adicionado. Super Juice, Botanical, Sensory e Cocktail não recebem campos artificiais de açúcar quando a respetiva fórmula não o exige.
+- O cálculo usa peso real, conforme decisão do utilizador: 100 g de açúcar + 100 g de mel = 200 g de adoçantes. Não converte doçura nem teor de água do mel.
+- A primeira abertura online é necessária para atualizar a PWA e guardar os novos recursos no cache.
