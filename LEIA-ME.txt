@@ -29,3 +29,20 @@ NOTAS
 - Os valores de referência de formulação não garantem estabilidade nem segurança alimentar.
 - O ABV do Liqueur Lab é teórico e deve ser confirmado por medição.
 - Não aquecer diretamente álcool ou soluções alcoólicas nem aproximá-los de chama.
+
+
+CORRECAO PWA — ICONES / 03-12-2026
+- Manifesto aponta para novos nomes de ficheiro com versionamento, evitando reutilizacao dos icones antigos em cache.
+- Inclui icones 192x192, 512x512, maskable 512x512, Apple touch 180x180, favicon PNG 32x32 e favicon ICO multi-tamanho.
+- O icone de instalacao usa o emblema oficial (copo/citrino/folhagem) sem o lettering cortado em tamanhos pequenos. O logotipo completo continua em logo-bartenders-lab.png.
+- Service worker recebe novo identificador de cache e pre-carrega todos os novos icones; registo usa updateViaCache:none.
+
+ATUALIZAR INSTALACAO EXISTENTE
+1. Exporta primeiro um backup JSON no Backup Center.
+2. Publica o conteudo desta pasta na raiz do repositorio, substituindo os ficheiros antigos e mantendo todos os novos ficheiros/pastas.
+3. Abre o URL da aplicacao no Chrome/Edge com internet e faz uma atualizacao completa; fecha e volta a abrir a PWA.
+4. Se o icone antigo continuar no Android/Windows, remove apenas o atalho/aplicacao instalada e instala novamente a partir do site atualizado. Os dados locais do navegador normalmente permanecem, mas o backup e obrigatorio antes de qualquer alteracao.
+5. No Android: Chrome > menu > Instalar app/Adicionar ao ecrã inicial. No Windows: Edge/Chrome > menu > Instalar esta aplicação.
+
+VALIDACAO
+Os ficheiros, referencias do manifesto, dimensoes declaradas e nomes versionados foram verificados no pacote. A atualizacao efetiva do icone guardado pelo sistema operativo requer teste no dispositivo Android e no desktop apos publicacao; nao foi possivel executar esses testes fisicos neste ambiente.

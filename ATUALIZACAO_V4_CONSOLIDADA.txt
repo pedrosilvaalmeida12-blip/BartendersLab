@@ -79,3 +79,12 @@ REFERÊNCIAS E LIMITES TÉCNICOS
 - Os valores da biblioteca Cordial são pontos de partida de formulação, não medição do lote real. Brix, TA e pH são parâmetros diferentes.
 - Prazos de conservação e valores de ABV não são garantias de segurança; validar processo, higiene, pH/TA, armazenamento e medição real.
 - Não foi possível executar um teste físico num dispositivo Android real nesta sessão. O JavaScript é verificado sintaticamente e os ficheiros PWA são verificados estruturalmente; recomenda-se teste de instalação e recuperação no telefone antes de substituir o ambiente de produção.
+
+
+REVISÃO 03-12-2026 — SISTEMA DE ADOÇANTES TRANSVERSAL
+- Seletor de vários tipos de açúcar/adoçante nos Shrub, Cordial, Syrup, Fruit Juice, Fruit Blend e Liqueur Labs.
+- Infusion Lab recebeu quantidade opcional de açúcar equivalente e mistura de adoçantes.
+- Botanical Lab apresenta a mistura de adoçantes quando se escolhe o método “Direto na fruta + açúcar”.
+- Em cada módulo, a percentagem distribui a meta de açúcar equivalente; a aplicação calcula a massa real de cada adoçante pelo fator ajustável.
+- Preferências independentes por módulo, persistência local e recuperação incluídas no rascunho da sessão.
+- O Super Juice Lab mantém-se sem seletor de açúcar porque a sua fórmula de super juice cítrico não contém açúcar adicionado. Cocktail Lab, Recipe Vault e Experimental Lab continuam a aceitar açúcar como ingrediente normal nas receitas, sem um cálculo dedicado de adoçantes.

@@ -1,0 +1,9 @@
+BARTENDER'S LAB V4 — CORRECAO DOS ICONES PWA
+
+O problema observado era compatibilidade/cache dos icones de instalacao: o icon-512 anterior incluia lettering cortado e os mesmos caminhos de ficheiro podiam continuar associados a metadata/cache antiga.
+
+Alteracoes: novos nomes de ficheiro com versao; icones dedicados 192/512/maskable; Apple touch icon; favicon PNG e ICO; manifest atualizado; links e meta tags desktop/mobile; service worker com nova cache e updateViaCache:none.
+
+O logotipo completo aprovado foi preservado. O icone reduzido usa o emblema grafico do logotipo para evitar texto ilegivel/cortado.
+
+Nao foi feita publicacao no GitHub. Teste fisico do icone instalado em Android e desktop continua pendente apos o utilizador publicar o pacote.

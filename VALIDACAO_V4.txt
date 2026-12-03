@@ -1,6 +1,6 @@
 BARTENDER'S LAB — V4 CONSOLIDADA
 Relatório de validação estática e testes de lógica
-Data: 03-12-2026
+Data: 03-12-2026 · revisão adoçantes
 
 VALIDAÇÕES EXECUTADAS
 - HTML analisado: 1.687 elementos, 17 secções, 341 IDs únicos.
@@ -12,8 +12,20 @@ VALIDAÇÕES EXECUTADAS
 - Fruit Blend: testada a referência de ananás (500 ml -> 16 g cítrico + 10 g málico), correção por TA, ajuste de Brix e preservação dos pesos individuais no modo gramas.
 - Super Juice: testadas fórmulas conhecidas + citrino personalizado e apresentação condicional do rendimento de kumquat.
 - Liqueur Lab: testado blending de dois licores e cálculo do ABV ponderado; blends sem ABV final calculado são bloqueados.
-- Adoçantes: testada conversão entre massa real e açúcar equivalente para mel, mistura de adoçantes e fator personalizado.
+- Adoçantes: seletor múltiplo e cálculo de açúcar equivalente disponíveis em Shrub, Cordial, Syrup, Fruit Juice, Fruit Blend e Liqueur Labs.
+- Infusion Lab: campo opcional de açúcar com mistura de adoçantes, cálculo da massa real, registo na receita e inclusão no custo.
+- Botanical Lab: seletor de adoçantes apresentado quando o método escolhido é “Direto na fruta + açúcar”; quantidades guardadas na Recipe Vault e consideradas no custo.
+- Preferências de adoçantes: persistidas por módulo, incluindo as novas áreas de Infusion e Botanical; suportam vários tipos, percentagens e fatores editáveis.
+- Interface dos adoçantes: cabeçalhos explícitos para tipo, proporção, nome personalizado e fator, com adaptação para ecrãs móveis.
+- Conversão: testada estaticamente a lógica de massa real e açúcar equivalente para mel, misturas e fatores personalizados.
 
 LIMITAÇÃO
 - Não foi possível executar um teste físico num Android ou PC real nesta sessão. A instalação PWA, suspensão/retoma do processo Android, permissões de notificações e recuperação após encerramento devem ser confirmadas no dispositivo depois da instalação.
 - A validação estática não substitui testes reais de produção, medição de Brix/TA/pH, confirmação de ABV ou validação de segurança alimentar.
+
+
+PWA ICON FIX (03-12-2026)
+- Novos assets com nomes versionados e dimensoes corretas: 192, 512, 512 maskable, 180 Apple touch, 32 favicon PNG e ICO multi-size.
+- Manifesto, HTML e service worker atualizados para os novos caminhos.
+- Cache do service worker incrementada para bartenders-lab-v4-iconfix-2026-12-03-4.
+- Teste real em Android e desktop: PENDENTE apos publicacao e reinstalacao/atualizacao no dispositivo.
