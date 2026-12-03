@@ -1,29 +1,31 @@
 BARTENDER'S LAB — V4 CONSOLIDADA
 Craft · Calculate · Create
 
-CONTEÚDO
-- index.html: aplicação completa e respetivos módulos.
-- manifest.webmanifest: identificação e configuração de instalação PWA.
-- sw.js: cache da aplicação para utilização offline após a primeira abertura.
-- icons/: ícones da aplicação.
-- logo-bartenders-lab.png: logótipo selecionado.
-- ATUALIZACAO_V4_CONSOLIDADA.txt: resumo das alterações desta edição.
+CONTEÚDO DO PACOTE
+- index.html: aplicação e todos os Labs.
+- manifest.webmanifest: configuração PWA instalável.
+- sw.js: cache offline e atualização da aplicação.
+- icons/: ícones 192 px, 512 px e maskable.
+- logo-bartenders-lab.png: logótipo.
+- ATUALIZACAO_V4_CONSOLIDADA.txt: resumo técnico das alterações.
 
 INSTALAÇÃO NO GITHUB PAGES
-1. Antes de substituir ficheiros, exporta um backup JSON no Backup Center da versão atualmente instalada.
+1. Na versão atual, abre Backup Center e exporta um backup JSON. Não saltes este passo.
 2. Extrai o ZIP.
-3. Abre a pasta Bartenders_Lab_V4_Complete.
-4. Coloca o conteúdo dessa pasta na raiz do repositório GitHub Pages (substitui o index.html e atualiza os restantes ficheiros).
-5. Mantém a estrutura: index.html, manifest.webmanifest, sw.js, logo-bartenders-lab.png e pasta icons.
-6. Faz Commit/Push e aguarda a publicação do GitHub Pages.
-7. Abre o endereço HTTPS da aplicação no Chrome/Edge. Atualiza a página uma vez com ligação à internet para descarregar o novo cache.
-8. Se a PWA continuar a mostrar a versão antiga, fecha a aplicação instalada, abre o endereço no navegador e atualiza; só depois volta a abrir a aplicação instalada.
-
-INSTALAÇÃO LOCAL
-O HTML pode ser aberto diretamente, mas a instalação PWA e o cache offline completo exigem HTTPS (GitHub Pages serve HTTPS) ou localhost.
+3. Envia o conteúdo da pasta BartendersLab_V4_Atualizada para a raiz do repositório GitHub Pages.
+4. Substitui os ficheiros com o mesmo nome e mantém a pasta icons completa.
+5. Faz Commit changes / Push e aguarda a publicação do GitHub Pages.
+6. Abre o site HTTPS no Chrome/Edge com ligação à internet e atualiza a página.
+7. Fecha e volta a abrir a PWA instalada. Se surgir a versão antiga, atualiza primeiro no navegador e só depois abre a PWA.
 
 DADOS E MIGRAÇÃO
-A aplicação guarda os dados localmente no navegador (IndexedDB/localStorage) e inclui Backup Center para exportar/importar ficheiros JSON. A sincronização cloud automática não está ativa nesta versão. Faz backup antes de substituir a instalação e importa-o se mudares de navegador/dispositivo.
+A versão mantém as chaves CordialsLabDB / cordialsLab_v1 e não apaga intencionalmente a biblioteca existente. Mesmo assim, exporta um backup antes de substituir os ficheiros. Os dados ficam no navegador/dispositivo. O backup JSON inclui os registos e o rascunho do módulo ativo. Para transferir entre PC e telemóvel, usa Exportar / Importar no Backup Center.
 
-OFFLINE
-A primeira abertura online é necessária para instalar e guardar os recursos no cache. Depois disso, a aplicação pode abrir offline no mesmo navegador/dispositivo.
+OFFLINE E RECUPERAÇÃO
+A primeira abertura online depois da atualização descarrega o novo cache. Depois disso, a aplicação pode abrir offline no mesmo navegador/dispositivo. O Auto-Save guarda rascunhos localmente, mas não substitui backups manuais. A sincronização cloud entre dispositivos não está ativa.
+
+NOTAS
+- Brix, acidez titulável e pH são medições diferentes.
+- Os valores de referência de formulação não garantem estabilidade nem segurança alimentar.
+- O ABV do Liqueur Lab é teórico e deve ser confirmado por medição.
+- Não aquecer diretamente álcool ou soluções alcoólicas nem aproximá-los de chama.

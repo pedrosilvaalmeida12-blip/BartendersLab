@@ -1,18 +1,81 @@
 BARTENDER'S LAB — V4 CONSOLIDADA
-Data: 30-11-2026
+Data: 03-12-2026
 
-Esta edição parte do pacote completo de 29-11-2026 e mantém a estrutura PWA, os ícones, o logótipo, o manifesto, o service worker e os módulos anteriores.
+BASE E COMPATIBILIDADE
+- Atualização construída sobre o pacote fornecido pelo utilizador e sobre a versão V4 intermédia.
+- Mantidas as chaves CordialsLabDB / cordialsLab_v1, o manifesto PWA, o logótipo, os ícones e os módulos anteriores.
+- Dados de receitas e biblioteca existentes não são eliminados pelo código de atualização. Exportar backup JSON antes da instalação.
+- Offline-first, armazenamento IndexedDB + localStorage e backup/importação manual. O JSON inclui também o rascunho do módulo ativo, além dos registos guardados. Sem sincronização cloud.
 
-Atualizações incluídas nesta consolidação:
-- Botanical Lab: várias linhas de botânicos/especiarias na mesma preparação; cada linha guarda tipo, ingrediente, variedade/corte e peso; total ponderal e histórico.
-- Gestão de adoçantes nos módulos com açúcar calculado: Shrub Lab, Cordial Lab, Syrup Lab e Fruit Juice / Juice Blend Lab.
-- Tipos disponíveis: açúcar branco, amarelo, mascavado claro, mascavado escuro, demerara, coco, mel, agave e opção personalizada.
-- É possível combinar vários tipos. As percentagens introduzidas são normalizadas automaticamente e cada quantidade é calculada sobre o total de adoçante determinado pela fórmula. O peso total combinado permanece igual ao total calculado.
-- As escolhas de adoçantes ficam guardadas nas definições locais e a composição usada fica registada no snapshot da receita.
-- A estimativa de custos considera os adoçantes individuais, se tiverem preço na Ingredient Library.
-- Cache do service worker renovada para forçar atualização dos recursos desta versão.
+ATUALIZAÇÕES CONSOLIDADAS
+1. Auto-Save & Session Recovery
+- Guarda alterações de campos e rascunho do módulo ativo, com escrita em localStorage e cópia em IndexedDB.
+- Guarda também em pagehide e quando a aplicação passa para segundo plano.
+- Recupera o rascunho mais recente entre localStorage e IndexedDB.
+- Preserva linhas dinâmicas de fruta, adoçantes, vinagres, botânicos, ingredientes de infusão, ingredientes/etapas/blends de licor, aromáticos de xarope e misturas de cordial.
+- Rascunho separado da Recipe Vault; não substitui receitas finalizadas.
 
-Notas:
-- A seleção de adoçantes é apresentada nos Labs em que a fórmula calcula açúcar adicionado. Super Juice, Botanical, Sensory e Cocktail não recebem campos artificiais de açúcar quando a respetiva fórmula não o exige.
-- O cálculo usa peso real, conforme decisão do utilizador: 100 g de açúcar + 100 g de mel = 200 g de adoçantes. Não converte doçura nem teor de água do mel.
-- A primeira abertura online é necessária para atualizar a PWA e guardar os novos recursos no cache.
+2. Presets pessoais
+- Barra de predefinições por módulo: guardar, carregar, atualizar, duplicar e eliminar.
+- Snapshot é específico de cada Lab e inclui os seus campos, linhas dinâmicas e parâmetros, para que carregar um preset de um módulo não altere os rascunhos dos outros módulos.
+
+3. Fruit Blend Lab — bases não cítricas
+- Elevado de simples construtor de composição para laboratório de bases concentradas não cítricas. Não replica literalmente o processo cítrico de oleo-citrato: modela extração de sumo/puré, rendimento filtrado e correções de acidez/açúcar.
+- Misturas com várias frutas, pesos ou percentagens normalizadas.
+- Métodos: prensagem, trituração/filtração, puré, extração osmótica, maceração refrigerada e clarificação enzimática opcional (ex.: Pectinex), com dose e tempo introduzidos pelo utilizador segundo a ficha técnica. Referência The Educated Barfly: 500 g sumo de ananás + 250 g puré de manga + Pectinex “as needed”; a fonte não fixa uma dose universal.
+- Registo de rendimento filtrado, massa extraída, tempo e temperatura.
+- Correção de açúcar por balanço de massa quando existem Brix medido, Brix pretendido e massa da base.
+- Correção ácida por diferença de acidez titulável medida (g/L) e volume filtrado.
+- Referência publicada de ananás: 3,2 g ácido cítrico + 2 g ácido málico por 100 ml de sumo, escalada pelo rendimento medido; opção de 10 gotas de solução succínica 8% por 100 ml disponível e desligada por defeito. Para outras frutas, usar medição real, fórmula própria ou biblioteca Cordial; não inventar um rácio universal.
+- Fórmula própria de ácidos por 100 ml de extração.
+- Biblioteca Cordial opcional para referências por fruta/puré.
+- Adoçantes múltiplos e água opcional; água desativada por defeito.
+- Guardar na lista Fruit Blend e na Recipe Vault, abrir e eliminar da lista sem apagar a receita da Recipe Vault.
+
+4. Fruit Juice / Juice Blend
+- Mantido como calculador adicional por pesos individuais.
+- Água desativada por defeito; só é calculada se o utilizador a ativar explicitamente.
+- Perfis existentes continuam editáveis e são preservados.
+
+5. Liqueur Lab
+- Formula Builder com categorias e métodos de extração existentes.
+- Ingredientes múltiplos com associação a etapas individuais.
+- Base alcoólica identificável, ingredientes associados a etapas, plano de extração por etapas com método, duração, temperatura e notas.
+- Temporizadores sequenciais para as etapas.
+- Distribuição de adoçantes por vários tipos.
+- Blending de pelo menos dois licores guardados com percentagens, volume final e estimativa de ABV; gravar o licor/blend no Liqueur Lab e Recipe Vault, tornando-o disponível no Cocktail Match.
+- ABV estimado teoricamente; confirmar após extração/filtração e mistura. Não aquecer álcool diretamente nem junto de chama.
+
+6. Infusion Lab
+- Vários ingredientes/botânicos por infusão, cada um com peso individual.
+- Registo na Recipe Vault e Ingredient Library, com histórico.
+
+7. Shrub Lab
+- Mantidos açúcar-base 39% do peso total das frutas e vinagre calculado apenas após medição do volume filtrado: 100 ml por 500 ml de extração.
+- Mistura de vários vinagres, incluindo balsâmico, com proporções normalizadas.
+
+8. Cordial Lab e Super Juice Lab
+- Mantidos perfis Bright / Balanced / Rich e biblioteca de referência por fruta.
+- Super Juice mantém as fórmulas individuais e editáveis, incluindo a fórmula principal do utilizador; permite criar fórmulas próprias para citrinos que não estejam na lista, com base por g de zest ou por 100 g de fruta inteira. A receita do The Educated Barfly (8 limas, 44 g cítrico, 8 g málico, 4 cups água) fica como referência de lote, sem substituir nem escalar automaticamente as fórmulas primárias do utilizador.
+- Mantida consulta de referências de acidez da biblioteca Cordial sem substituir automaticamente as fórmulas de citrinos.
+- Rendimento filtrado de kumquat apresentado apenas quando kumquat está selecionado.
+
+9. Adoçantes, custos e biblioteca
+- Adoçantes múltiplos nos módulos que calculam adições de açúcar: Shrub, Cordial, Syrup, Fruit Juice, Fruit Blend e Liqueur.
+- A percentagem atribuída a cada adoçante é uma percentagem da meta de açúcar equivalente; o sistema converte-a em massa real de ingrediente usando fatores por tipo.
+- Inclui açúcar branco/amarelo/mascavado/demerara/coco, mel, agave, ácer, tâmaras, melaço, glucose e xarope de açúcar invertido. Os fatores iniciais são aproximações editáveis para corresponder ao rótulo nutricional de cada produto (ex.: mel 0,82; agave 0,76; ácer 0,67).
+- A interface apresenta separadamente a massa real de adoçante e os gramas de açúcar equivalente; os custos usam a massa real do ingrediente.
+- Ingredient Library continua independente da Recipe Vault e recebe ingredientes personalizados registados nos Labs.
+
+10. Outros módulos mantidos
+- Recipe Vault com Recipe Notes datadas e histórico de edição.
+- Experimental Lab com versões e comparação.
+- Production Lab com registos de lote, rendimento, custos, armazenamento e temporizadores.
+- Botanical Lab, Cocktail Lab, Cocktail Match, Sensory Builder e Backup Center.
+
+REFERÊNCIAS E LIMITES TÉCNICOS
+- A referência de acidificação do ananás (3,2 g cítrico + 2 g málico / 100 ml, com opção de 10 gotas de solução succínica 8%) é uma receita de ajuste ácido, não uma afirmação sobre a acidez natural da fruta. Fonte: Modernist Pantry / Kitchen Alchemy, How To Acid Adjust Juices: https://blog.modernistpantry.com/advice/how-to-acid-adjust-juices/
+- The Educated Barfly Super Juice é uma técnica cítrica; não é transposta como fórmula universal para frutas não cítricas: https://theeducatedbarfly.com/blogs/recipes/super-juice
+- Os valores da biblioteca Cordial são pontos de partida de formulação, não medição do lote real. Brix, TA e pH são parâmetros diferentes.
+- Prazos de conservação e valores de ABV não são garantias de segurança; validar processo, higiene, pH/TA, armazenamento e medição real.
+- Não foi possível executar um teste físico num dispositivo Android real nesta sessão. O JavaScript é verificado sintaticamente e os ficheiros PWA são verificados estruturalmente; recomenda-se teste de instalação e recuperação no telefone antes de substituir o ambiente de produção.
